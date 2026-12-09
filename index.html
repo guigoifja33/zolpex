@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Zolpex — Eletroeletrônicos</title>
+    <meta name="description" content="Zolpex: celulares, tablets, computadores e acessórios. Pedido com código e confirmação antes do pagamento — Pix, PayPal ou cartão." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f2f5f9;
+        --bg-soft: #e8edf4;
+        --surface: #ffffff;
+        --surface-2: #eef2f8;
+        --ink: #0d1524;
+        --ink-soft: #43536b;
+        --line: #d3dce8;
+        --accent: #0e7d86;
+        --accent-strong: #0a5f66;
+        --accent-ink: #ffffff;
+        --navy: #0b1220;
+        --navy-2: #101c33;
+        --teal: #2dd4bf;
+        --chip-bg: #fdf3e0;
+        --chip-ink: #7a4b00;
+        --chip-line: #ecc887;
+        --wa: #1faa55;
+        --wa-ink: #ffffff;
+        --shadow: 0 10px 30px rgba(13, 21, 36, .08);
+        --radius: 18px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #070d18;
+          --bg-soft: #0b1220;
+          --surface: #0e1830;
+          --surface-2: #12203c;
+          --ink: #eef3fb;
+          --ink-soft: #a7b6cc;
+          --line: #22335a;
+          --accent: #2dd4bf;
+          --accent-strong: #5eead4;
+          --accent-ink: #06231f;
+          --chip-bg: #2b2110;
+          --chip-ink: #f5c86e;
+          --chip-line: #6b531f;
+          --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: "Manrope", system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.55;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      h1, h2, h3, .wordmark { font-family: "Sora", "Manrope", sans-serif; }
+      a { color: var(--accent); }
+      img { max-width: 100%; display: block; }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]), textarea { min-height: 2.75rem; }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        background: linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 70%, #0d2b33 100%);
+        color: #eef3fb;
+        padding: 44px 0 52px;
+      }
+      .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+      .wordmark { font-size: 1.9rem; font-weight: 800; letter-spacing: -.02em; color: #fff; }
+      .wordmark span { color: var(--teal); }
+      .hero-nav { display: flex; gap: 8px; flex-wrap: wrap; }
+      .hero-nav a {
+        color: #cfe3f5; text-decoration: none; font-weight: 700; font-size: .95rem;
+        padding: 10px 14px; border: 1px solid rgba(207, 227, 245, .28); border-radius: 999px;
+        min-height: 2.75rem; display: inline-flex; align-items: center;
+      }
+      .hero-nav a:hover { border-color: var(--teal); color: #fff; }
+      .hero h1 { font-size: clamp(2rem, 5.4vw, 3.4rem); line-height: 1.08; margin: 38px 0 14px; max-width: 16ch; font-weight: 800; letter-spacing: -.015em; }
+      .hero h1 em { font-style: normal; color: var(--teal); }
+      .hero p.lead { font-size: clamp(1.02rem, 2.4vw, 1.2rem); color: #b9c9de; max-width: 56ch; margin: 0 0 26px; }
+      .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+        font-weight: 800; font-size: 1rem; text-decoration: none; cursor: pointer;
+        border-radius: 12px; padding: 12px 22px; min-height: 3rem; border: 1px solid transparent;
+        font-family: inherit;
+      }
+      .btn-teal { background: var(--teal); color: #052e2a; }
+      .btn-teal:hover { background: #5eead4; }
+      .btn-ghost { background: transparent; color: #eef3fb; border-color: rgba(207, 227, 245, .35); }
+      .btn-ghost:hover { border-color: var(--teal); }
+      .btn-wa { background: var(--wa); color: var(--wa-ink); }
+      .btn-wa:hover { filter: brightness(1.08); }
+      .btn-accent { background: var(--accent); color: var(--accent-ink); }
+      .btn-accent:hover { background: var(--accent-strong); }
+      .hero-note {
+        margin-top: 30px; display: flex; gap: 10px; align-items: flex-start;
+        background: rgba(45, 212, 191, .08); border: 1px solid rgba(45, 212, 191, .3);
+        border-radius: 14px; padding: 14px 16px; max-width: 640px; color: #cfe9e4; font-size: .97rem;
+      }
+      .hero-note svg { flex: 0 0 auto; margin-top: 2px; }
+
+      /* ---------- Sections ---------- */
+      section { padding: 52px 0 8px; }
+      .sec-head { max-width: 640px; margin-bottom: 26px; }
+      .sec-head h2 { font-size: clamp(1.55rem, 3.6vw, 2.1rem); margin: 0 0 8px; letter-spacing: -.01em; }
+      .sec-head p { margin: 0; color: var(--ink-soft); font-size: 1.02rem; }
+
+      /* Steps */
+      .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; list-style: none; margin: 0; padding: 0; counter-reset: step; }
+      .steps li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 18px; box-shadow: var(--shadow); }
+      .steps .num {
+        width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
+        background: var(--navy); color: var(--teal); font-family: "Sora", sans-serif; font-weight: 800; margin-bottom: 12px;
+      }
+      @media (prefers-color-scheme: dark) { .steps .num { background: var(--surface-2); } }
+      .steps h3 { margin: 0 0 6px; font-size: 1.02rem; }
+      .steps p { margin: 0; color: var(--ink-soft); font-size: .93rem; }
+
+      /* Categories */
+      .cats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+      .cat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+      .cat figure { margin: 0; background: var(--navy); }
+      .cat figure img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+      .cat-body { padding: 20px 20px 22px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+      .cat-title { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+      .cat-title h3 { margin: 0; font-size: 1.3rem; }
+      .badge-soon {
+        font-size: .78rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
+        background: var(--chip-bg); color: var(--chip-ink); border: 1px solid var(--chip-line);
+        padding: 5px 10px; border-radius: 999px; white-space: nowrap;
+      }
+      .cat-body > p { margin: 0; color: var(--ink-soft); font-size: .97rem; }
+      .slots { list-style: none; margin: 2px 0 0; padding: 0; display: grid; gap: 8px; }
+      .slots li {
+        border: 1.5px dashed var(--line); border-radius: 12px; padding: 10px 14px;
+        color: var(--ink-soft); font-size: .92rem; display: flex; align-items: center; gap: 10px;
+        background: var(--surface-2);
+      }
+      .slots svg { flex: 0 0 auto; opacity: .65; }
+      .cat .btn { margin-top: auto; }
+
+      /* Order form */
+      .order-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 18px; align-items: start; }
+      .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 24px; }
+      .panel h3 { margin: 0 0 4px; font-size: 1.25rem; }
+      .panel .sub { margin: 0 0 18px; color: var(--ink-soft); font-size: .95rem; }
+      form { display: grid; gap: 14px; }
+      label { display: grid; gap: 6px; font-weight: 700; font-size: .93rem; }
+      label span.hint { font-weight: 500; color: var(--ink-soft); font-size: .85rem; }
+      input, select, textarea {
+        font: inherit; font-weight: 500; color: var(--ink);
+        background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px;
+        padding: 10px 12px; width: 100%;
+      }
+      textarea { min-height: 84px; resize: vertical; }
+      input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+      .form-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      .result { display: none; }
+      .result.show { display: block; }
+      .order-code { font-family: "Sora", sans-serif; font-size: 1.6rem; font-weight: 800; letter-spacing: .02em; margin: 2px 0 10px; }
+      .status-chip {
+        display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: .9rem;
+        background: var(--chip-bg); color: var(--chip-ink); border: 1px solid var(--chip-line);
+        border-radius: 999px; padding: 7px 13px;
+      }
+      .status-chip::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+      .result dl { margin: 16px 0; display: grid; gap: 8px; font-size: .95rem; }
+      .result dl div { display: flex; justify-content: space-between; gap: 14px; border-bottom: 1px dashed var(--line); padding-bottom: 6px; }
+      .result dt { color: var(--ink-soft); font-weight: 600; }
+      .result dd { margin: 0; font-weight: 700; text-align: right; }
+      .result .actions { display: grid; gap: 10px; margin-top: 6px; }
+      .result .fineprint { color: var(--ink-soft); font-size: .88rem; margin: 12px 0 0; }
+      .empty-state { color: var(--ink-soft); font-size: .97rem; }
+      .empty-state strong { color: var(--ink); }
+      .copied { font-size: .88rem; font-weight: 700; color: var(--accent); min-height: 1.2em; margin: 0; }
+
+      /* Ebook */
+      .ebook {
+        background: var(--navy); color: #eef3fb; border-radius: var(--radius);
+        padding: 30px; display: grid; grid-template-columns: auto 1fr auto; gap: 24px; align-items: center;
+      }
+      .ebook .cover {
+        width: 92px; height: 128px; border-radius: 8px; flex: 0 0 auto;
+        background: linear-gradient(150deg, #123a4d, #0e7d86 60%, #2dd4bf);
+        display: grid; place-items: center; padding: 12px; text-align: center;
+        font-family: "Sora", sans-serif; font-weight: 800; font-size: .82rem; line-height: 1.3; color: #fff;
+        box-shadow: 0 12px 24px rgba(0,0,0,.35);
+      }
+      .ebook h3 { margin: 0 0 6px; font-size: 1.35rem; color: #fff; }
+      .ebook p { margin: 0; color: #b9c9de; max-width: 52ch; }
+      .ebook .btn { white-space: nowrap; }
+
+      /* Payment */
+      .pay { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .pay .pay-item { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+      .pay h3 { margin: 10px 0 6px; font-size: 1.05rem; }
+      .pay p { margin: 0; color: var(--ink-soft); font-size: .93rem; }
+      .pay svg { color: var(--accent); }
+
+      /* FAQ */
+      .faq { display: grid; gap: 10px; max-width: 760px; }
+      .faq details { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 4px 18px; box-shadow: var(--shadow); }
+      .faq summary { font-weight: 800; cursor: pointer; padding: 12px 0; display: flex; align-items: center; }
+      .faq details p { margin: 0 0 14px; color: var(--ink-soft); }
+
+      footer { margin-top: 60px; background: var(--navy); color: #b9c9de; padding: 34px 0 40px; }
+      footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: flex-start; }
+      footer .wordmark { font-size: 1.4rem; }
+      footer p { margin: 6px 0 0; font-size: .92rem; max-width: 44ch; }
+      footer a { color: var(--teal); font-weight: 700; }
+
+      @media (max-width: 860px) {
+        .steps { grid-template-columns: repeat(2, 1fr); }
+        .order-grid { grid-template-columns: 1fr; }
+        .pay { grid-template-columns: 1fr; }
+        .ebook { grid-template-columns: 1fr; justify-items: start; }
+      }
+      @media (max-width: 620px) {
+        .cats { grid-template-columns: 1fr; }
+        .steps { grid-template-columns: 1fr; }
+        .form-2col { grid-template-columns: 1fr; }
+        .hero { padding-top: 30px; }
+        section { padding-top: 40px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <header class="hero">
+      <div class="wrap">
+        <div class="hero-top">
+          <div class="wordmark">Zol<span>pex</span></div>
+          <nav class="hero-nav" aria-label="Navegação">
+            <a href="#categorias">Categorias</a>
+            <a href="#pedido">Fazer pedido</a>
+            <a href="#ebook">Ebook grátis</a>
+          </nav>
+        </div>
+        <h1>Celulares, tablets, computadores e acessórios — <em>sem pagar antes da confirmação.</em></h1>
+        <p class="lead">A Zolpex é a nova loja de eletroeletrônicos. Você faz o pedido, recebe um código de acompanhamento e só paga depois que ele for confirmado: Pix, PayPal ou cartão.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-teal" href="#categorias">Ver as categorias</a>
+          <a class="btn btn-ghost" href="#pedido">Fazer um pedido</a>
+        </div>
+        <div class="hero-note">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          <span><strong>Catálogo em montagem:</strong> os primeiros produtos estão chegando. Enquanto isso, você já pode pedir pelo formulário ou pelo WhatsApp — a gente confirma disponibilidade e preço antes de qualquer pagamento.</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+
+      <section id="como-funciona" aria-labelledby="como-titulo">
+        <div class="sec-head">
+          <h2 id="como-titulo">Como funciona o pedido</h2>
+          <p>Nada de pagar no escuro: o pagamento só acontece depois que o seu pedido é confirmado.</p>
+        </div>
+        <ol class="steps">
+          <li>
+            <div class="num">1</div>
+            <h3>Escolha e envie</h3>
+            <p>Escolha a categoria e envie o pedido pelo formulário ou pelo WhatsApp, dizendo o que você procura.</p>
+          </li>
+          <li>
+            <div class="num">2</div>
+            <h3>Receba o código</h3>
+            <p>Seu pedido é registrado com um código próprio, para você acompanhar e citar no atendimento.</p>
+          </li>
+          <li>
+            <div class="num">3</div>
+            <h3>Confirmação</h3>
+            <p>O pedido fica como “Aguardando confirmação do Guilherme” até disponibilidade e valor serem confirmados com você.</p>
+          </li>
+          <li>
+            <div class="num">4</div>
+            <h3>Pagamento e entrega</h3>
+            <p>Só depois da confirmação você paga — Pix, PayPal ou cartão via Stripe — e a entrega é combinada no atendimento.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section id="categorias" aria-labelledby="cat-titulo">
+        <div class="sec-head">
+          <h2 id="cat-titulo">Categorias</h2>
+          <p>Os produtos estão sendo cadastrados. Cada categoria abaixo já aceita pedidos e encomendas pelo WhatsApp.</p>
+        </div>
+        <div class="cats">
+
+          <article class="cat">
+            <figure><img src="assets/cat-celulares.webp" alt="Ilustração de um smartphone com circuitos luminosos" loading="lazy" /></figure>
+            <div class="cat-body">
+              <div class="cat-title"><h3>Celulares</h3><span class="badge-soon">Em breve</span></div>
+              <p>Smartphones novos para todos os bolsos — do básico para o dia a dia aos modelos mais completos.</p>
+              <ul class="slots">
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/></svg> Produto, preço e foto chegando</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/></svg> Produto, preço e foto chegando</li>
+              </ul>
+              <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/5555981294110?text=Ol%C3%A1!%20Tenho%20interesse%20em%20celulares%20na%20Zolpex.%20Pode%20me%20passar%20os%20modelos%20e%20pre%C3%A7os%20dispon%C3%ADveis%3F">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.03a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.12.82.83-3.04-.19-.31a8.08 8.08 0 0 1-1.24-4.28c0-4.47 3.64-8.11 8.15-8.11 4.47 0 8.11 3.64 8.11 8.11 0 4.48-3.64 8.12-8.11 8.12zm4.45-6.08c-.24-.12-1.44-.71-1.66-.79-.22-.08-.39-.12-.55.12-.16.25-.63.79-.77.97-.14.18-.29.2-.53.08-.24-.12-1.03-.38-1.96-1.21-.72-.65-1.21-1.44-1.35-1.69-.14-.24-.02-.38.11-.5.11-.11.24-.29.37-.43.12-.15.16-.25.24-.41.08-.16.04-.31-.02-.43-.06-.12-.55-1.33-.75-1.82-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.29-.22.22-.86.84-.86 2.05 0 1.21.88 2.38 1 2.54.12.16 1.73 2.64 4.19 3.7.59.25 1.04.4 1.4.52.59.19 1.12.16 1.54.1.47-.07 1.44-.59 1.77-1.15.33-.57.33-1.05.23-1.15-.1-.1-.22-.16-.47-.28z"/></svg>
+                Pedir pelo WhatsApp
+              </a>
+            </div>
+          </article>
+
+          <article class="cat">
+            <figure><img src="assets/cat-tablets.webp" alt="Ilustração de um tablet com caneta" loading="lazy" /></figure>
+            <div class="cat-body">
+              <div class="cat-title"><h3>Tablets</h3><span class="badge-soon">Em breve</span></div>
+              <p>Tablets para estudo, trabalho e entretenimento — tela grande para ler, assistir e desenhar.</p>
+              <ul class="slots">
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/></svg> Produto, preço e foto chegando</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/></svg> Produto, preço e foto chegando</li>
+              </ul>
+              <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/5555981294110?text=Ol%C3%A1!%20Tenho%20interesse%20em%20tablets%20na%20Zolpex.%20Pode%20me%20passar%20os%20modelos%20e%20pre%C3%A7os%20dispon%C3%ADveis%3F">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.03a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.12.82.83-3.04-.19-.31a8.08 8.08 0 0 1-1.24-4.28c0-4.47 3.64-8.11 8.15-8.11 4.47 0 8.11 3.64 8.11 8.11 0 4.48-3.64 8.12-8.11 8.12zm4.45-6.08c-.24-.12-1.44-.71-1.66-.79-.22-.08-.39-.12-.55.12-.16.25-.63.79-.77.97-.14.18-.29.2-.53.08-.24-.12-1.03-.38-1.96-1.21-.72-.65-1.21-1.44-1.35-1.69-.14-.24-.02-.38.11-.5.11-.11.24-.29.37-.43.12-.15.16-.25.24-.41.08-.16.04-.31-.02-.43-.06-.12-.55-1.33-.75-1.82-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.29-.22.22-.86.84-.86 2.05 0 1.21.88 2.38 1 2.54.12.16 1.73 2.64 4.19 3.7.59.25 1.04.4 1.4.52.59.19 1.12.16 1.54.1.47-.07 1.44-.59 1.77-1.15.33-.57.33-1.05.23-1.15-.1-.1-.22-.16-.47-.28z"/></svg>
+                Pedir pelo WhatsApp
+              </a>
+            </div>
+          </article>
+
+          <article class="cat">
+            <figure><img src="assets/cat-computadores.webp" alt="Ilustração de um notebook aberto" loading="lazy" /></figure>
+            <div class="cat-body">
+              <div class="cat-title"><h3>Computadores</h3><span class="badge-soon">Em breve</span></div>
+              <p>Notebooks e computadores para trabalhar, estudar e jogar — montados e prontos para usar.</p>
+              <ul class="slots">
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/></svg> Produto, preço e foto chegando</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/></svg> Produto, preço e foto chegando</li>
+              </ul>
+              <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/5555981294110?text=Ol%C3%A1!%20Tenho%20interesse%20em%20computadores%20na%20Zolpex.%20Pode%20me%20passar%20os%20modelos%20e%20pre%C3%A7os%20dispon%C3%ADveis%3F">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.03a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.12.82.83-3.04-.19-.31a8.08 8.08 0 0 1-1.24-4.28c0-4.47 3.64-8.11 8.15-8.11 4.47 0 8.11 3.64 8.11 8.11 0 4.48-3.64 8.12-8.11 8.12zm4.45-6.08c-.24-.12-1.44-.71-1.66-.79-.22-.08-.39-.12-.55.12-.16.25-.63.79-.77.97-.14.18-.29.2-.53.08-.24-.12-1.03-.38-1.96-1.21-.72-.65-1.21-1.44-1.35-1.69-.14-.24-.02-.38.11-.5.11-.11.24-.29.37-.43.12-.15.16-.25.24-.41.08-.16.04-.31-.02-.43-.06-.12-.55-1.33-.75-1.82-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.29-.22.22-.86.84-.86 2.05 0 1.21.88 2.38 1 2.54.12.16 1.73 2.64 4.19 3.7.59.25 1.04.4 1.4.52.59.19 1.12.16 1.54.1.47-.07 1.44-.59 1.77-1.15.33-.57.33-1.05.23-1.15-.1-.1-.22-.16-.47-.28z"/></svg>
+                Pedir pelo WhatsApp
+              </a>
+            </div>
+          </article>
+
+          <article class="cat">
+            <figure><img src="assets/cat-acessorios.webp" alt="Ilustração de fones sem fio, relógio inteligente e cabo USB" loading="lazy" /></figure>
+            <div class="cat-body">
+              <div class="cat-title"><h3>Acessórios</h3><span class="badge-soon">Em breve</span></div>
+              <p>Fones, carregadores, cabos, capas e tudo o que completa o seu aparelho.</p>
+              <ul class="slots">
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/></svg> Produto, preço e foto chegando</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/></svg> Produto, preço e foto chegando</li>
+              </ul>
+              <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/5555981294110?text=Ol%C3%A1!%20Tenho%20interesse%20em%20acess%C3%B3rios%20na%20Zolpex.%20Pode%20me%20passar%20o%20que%20est%C3%A1%20dispon%C3%ADvel%20e%20os%20pre%C3%A7os%3F">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.03a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.12.82.83-3.04-.19-.31a8.08 8.08 0 0 1-1.24-4.28c0-4.47 3.64-8.11 8.15-8.11 4.47 0 8.11 3.64 8.11 8.11 0 4.48-3.64 8.12-8.11 8.12zm4.45-6.08c-.24-.12-1.44-.71-1.66-.79-.22-.08-.39-.12-.55.12-.16.25-.63.79-.77.97-.14.18-.29.2-.53.08-.24-.12-1.03-.38-1.96-1.21-.72-.65-1.21-1.44-1.35-1.69-.14-.24-.02-.38.11-.5.11-.11.24-.29.37-.43.12-.15.16-.25.24-.41.08-.16.04-.31-.02-.43-.06-.12-.55-1.33-.75-1.82-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.29-.22.22-.86.84-.86 2.05 0 1.21.88 2.38 1 2.54.12.16 1.73 2.64 4.19 3.7.59.25 1.04.4 1.4.52.59.19 1.12.16 1.54.1.47-.07 1.44-.59 1.77-1.15.33-.57.33-1.05.23-1.15-.1-.1-.22-.16-.47-.28z"/></svg>
+                Pedir pelo WhatsApp
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <section id="pedido" aria-labelledby="pedido-titulo">
+        <div class="sec-head">
+          <h2 id="pedido-titulo">Fazer um pedido</h2>
+          <p>Preencha o que você procura. O pedido é registrado com um código e fica aguardando confirmação — o pagamento só vem depois.</p>
+        </div>
+        <div class="order-grid">
+          <div class="panel">
+            <h3>Dados do pedido</h3>
+            <p class="sub">Leva menos de um minuto.</p>
+            <form id="order-form" novalidate>
+              <div class="form-2col">
+                <label>Seu nome
+                  <input type="text" id="f-nome" name="nome" autocomplete="name" placeholder="Ex.: Maria Silva" required />
+                </label>
+                <label>Seu WhatsApp
+                  <input type="tel" id="f-fone" name="fone" autocomplete="tel" placeholder="(55) 90000-0000" required />
+                </label>
+              </div>
+              <div class="form-2col">
+                <label>Categoria
+                  <select id="f-categoria" name="categoria" required>
+                    <option value="Celulares">Celulares</option>
+                    <option value="Tablets">Tablets</option>
+                    <option value="Computadores">Computadores</option>
+                    <option value="Acessórios">Acessórios</option>
+                    <option value="Outro">Outro eletroeletrônico</option>
+                  </select>
+                </label>
+                <label>Quantidade
+                  <input type="number" id="f-qtd" name="qtd" min="1" max="99" value="1" required />
+                </label>
+              </div>
+              <label>O que você procura?
+                <textarea id="f-item" name="item" placeholder="Ex.: celular com boa câmera até um valor que caiba no meu orçamento, ou um modelo específico que você viu" required></textarea>
+                <span class="hint">Pode ser um modelo específico ou só a ideia do que precisa — a confirmação traz as opções e os preços.</span>
+              </label>
+              <label>Forma de pagamento preferida
+                <select id="f-pagamento" name="pagamento">
+                  <option value="Pix">Pix</option>
+                  <option value="PayPal">PayPal</option>
+                  <option value="Cartão via Stripe">Cartão via Stripe</option>
+                  <option value="Decidir na confirmação">Decidir na confirmação</option>
+                </select>
+                <span class="hint">Você só paga depois que o pedido for confirmado.</span>
+              </label>
+              <button type="submit" class="btn btn-accent">Registrar pedido</button>
+            </form>
+          </div>
+
+          <div class="panel" aria-live="polite">
+            <h3>Seu pedido</h3>
+            <p class="sub">O resumo aparece aqui assim que você registrar.</p>
+            <div id="order-empty" class="empty-state">
+              <p><strong>Nenhum pedido registrado ainda.</strong></p>
+              <p>Preencha o formulário ao lado e clique em “Registrar pedido”. Você recebe um código e o status do pedido na hora, e envia o resumo pelo WhatsApp para o atendimento confirmar com você.</p>
+            </div>
+            <div id="order-result" class="result">
+              <p style="margin:0;color:var(--ink-soft);font-weight:700;font-size:.9rem;">Código do pedido</p>
+              <p class="order-code" id="r-codigo">—</p>
+              <span class="status-chip">Aguardando confirmação do Guilherme</span>
+              <dl>
+                <div><dt>Nome</dt><dd id="r-nome">—</dd></div>
+                <div><dt>Categoria</dt><dd id="r-categoria">—</dd></div>
+                <div><dt>Quantidade</dt><dd id="r-qtd">—</dd></div>
+                <div><dt>Pagamento</dt><dd id="r-pagamento">—</dd></div>
+              </dl>
+              <div class="actions">
+                <a class="btn btn-wa" id="r-whats" target="_blank" rel="noopener" href="#">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.03a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.12.82.83-3.04-.19-.31a8.08 8.08 0 0 1-1.24-4.28c0-4.47 3.64-8.11 8.15-8.11 4.47 0 8.11 3.64 8.11 8.11 0 4.48-3.64 8.12-8.11 8.12zm4.45-6.08c-.24-.12-1.44-.71-1.66-.79-.22-.08-.39-.12-.55.12-.16.25-.63.79-.77.97-.14.18-.29.2-.53.08-.24-.12-1.03-.38-1.96-1.21-.72-.65-1.21-1.44-1.35-1.69-.14-.24-.02-.38.11-.5.11-.11.24-.29.37-.43.12-.15.16-.25.24-.41.08-.16.04-.31-.02-.43-.06-.12-.55-1.33-.75-1.82-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.29-.22.22-.86.84-.86 2.05 0 1.21.88 2.38 1 2.54.12.16 1.73 2.64 4.19 3.7.59.25 1.04.4 1.4.52.59.19 1.12.16 1.54.1.47-.07 1.44-.59 1.77-1.15.33-.57.33-1.05.23-1.15-.1-.1-.22-.16-.47-.28z"/></svg>
+                  Enviar pedido pelo WhatsApp
+                </a>
+                <button type="button" class="btn btn-accent" id="r-copy">Copiar resumo do pedido</button>
+                <p class="copied" id="r-copied" role="status"></p>
+              </div>
+              <p class="fineprint">Envie o resumo pelo WhatsApp para o pedido entrar no atendimento. O pagamento (Pix, PayPal ou cartão via Stripe) só é liberado depois da confirmação.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="ebook" aria-labelledby="ebook-titulo">
+        <div class="ebook">
+          <div class="cover" aria-hidden="true">O Primeiro Infoproduto</div>
+          <div>
+            <h3 id="ebook-titulo">Ebook grátis: O Primeiro Infoproduto</h3>
+            <p>Enquanto escolhe seu próximo aparelho, baixe grátis o guia de 11 páginas que mostra, passo a passo, como tirar o primeiro produto digital do papel. Sem cadastro e sem custo.</p>
+          </div>
+          <a class="btn btn-teal" href="assets/ebook-primeiro-infoproduto.pdf" download="o-primeiro-infoproduto.pdf">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+            Baixar grátis (PDF)
+          </a>
+        </div>
+      </section>
+
+      <section id="pagamento" aria-labelledby="pag-titulo">
+        <div class="sec-head">
+          <h2 id="pag-titulo">Pagamento só após a confirmação</h2>
+          <p>Quando o seu pedido for confirmado, você escolhe como pagar:</p>
+        </div>
+        <div class="pay">
+          <div class="pay-item">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+            <h3>Pix</h3>
+            <p>Pagamento instantâneo, com a chave enviada no atendimento depois da confirmação do pedido.</p>
+          </div>
+          <div class="pay-item">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+            <h3>Cartão via Stripe</h3>
+            <p>Cartão de crédito com pagamento processado pela Stripe, também só depois da confirmação.</p>
+          </div>
+          <div class="pay-item">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <h3>PayPal</h3>
+            <p>Para quem prefere pagar com a conta PayPal — o link de pagamento chega junto com a confirmação.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="duvidas" aria-labelledby="faq-titulo">
+        <div class="sec-head">
+          <h2 id="faq-titulo">Perguntas frequentes</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>Os produtos já estão à venda?</summary>
+            <p>O catálogo está sendo montado e os primeiros itens aparecem aqui marcados com preço e foto assim que forem cadastrados. Enquanto isso, você pode fazer o pedido pelo formulário ou pelo WhatsApp: confirmamos disponibilidade e preço com você antes de qualquer pagamento.</p>
+          </details>
+          <details>
+            <summary>Preciso pagar para fazer o pedido?</summary>
+            <p>Não. O pedido é registrado com um código e fica como “Aguardando confirmação do Guilherme”. O pagamento — Pix, PayPal ou cartão via Stripe — só é liberado depois que o pedido for confirmado com você.</p>
+          </details>
+          <details>
+            <summary>Como recebo o produto?</summary>
+            <p>A forma de entrega é combinada no atendimento pelo WhatsApp durante a confirmação do pedido, antes do pagamento.</p>
+          </details>
+          <details>
+            <summary>Não achei o produto que eu queria. E agora?</summary>
+            <p>Use o formulário de pedido e descreva o que você procura, ou chame no WhatsApp +55 55 98129-4110. Se estiver ao nosso alcance, a gente busca e confirma com você.</p>
+          </details>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div>
+          <div class="wordmark">Zol<span>pex</span></div>
+          <p>Loja de eletroeletrônicos: celulares, tablets, computadores e acessórios, com pedido confirmado antes do pagamento.</p>
+        </div>
+        <div>
+          <p style="margin-top:0;">Atendimento pelo WhatsApp<br /><a href="https://wa.me/5555981294110" target="_blank" rel="noopener">+55 55 98129-4110</a></p>
+          <p>Pagamento após a confirmação: Pix · PayPal · Cartão via Stripe</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var form = document.getElementById('order-form');
+        var result = document.getElementById('order-result');
+        var empty = document.getElementById('order-empty');
+        var whatsBtn = document.getElementById('r-whats');
+        var copyBtn = document.getElementById('r-copy');
+        var copiedMsg = document.getElementById('r-copied');
+        var lastSummary = '';
+
+        function makeCode() {
+          var chars = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+          var s = '';
+          for (var i = 0; i < 6; i++) {
+            s += chars.charAt(Math.floor(Math.random() * chars.length));
+          }
+          return 'ZPX-' + s;
+        }
+
+        form.addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          var nome = document.getElementById('f-nome').value.trim();
+          var fone = document.getElementById('f-fone').value.trim();
+          var categoria = document.getElementById('f-categoria').value;
+          var qtd = document.getElementById('f-qtd').value || '1';
+          var item = document.getElementById('f-item').value.trim();
+          var pagamento = document.getElementById('f-pagamento').value;
+
+          if (!nome || !fone || !item) {
+            var firstMissing = !nome ? 'f-nome' : (!fone ? 'f-fone' : 'f-item');
+            document.getElementById(firstMissing).focus();
+            copiedMsg.textContent = '';
+            return;
+          }
+
+          var codigo = makeCode();
+          document.getElementById('r-codigo').textContent = codigo;
+          document.getElementById('r-nome').textContent = nome;
+          document.getElementById('r-categoria').textContent = categoria;
+          document.getElementById('r-qtd').textContent = qtd;
+          document.getElementById('r-pagamento').textContent = pagamento;
+
+          lastSummary =
+            'Pedido Zolpex ' + codigo + '\n' +
+            'Status: Aguardando confirmação do Guilherme\n' +
+            'Nome: ' + nome + '\n' +
+            'WhatsApp: ' + fone + '\n' +
+            'Categoria: ' + categoria + '\n' +
+            'Quantidade: ' + qtd + '\n' +
+            'O que procura: ' + item + '\n' +
+            'Pagamento preferido: ' + pagamento;
+
+          whatsBtn.href = 'https://wa.me/5555981294110?text=' + encodeURIComponent(
+            'Olá! Fiz um pedido na Zolpex.\n\n' + lastSummary + '\n\nPode confirmar disponibilidade e valor?'
+          );
+
+          empty.style.display = 'none';
+          result.classList.add('show');
+          copiedMsg.textContent = '';
+          result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+
+        copyBtn.addEventListener('click', function () {
+          if (!lastSummary) return;
+          function done() { copiedMsg.textContent = 'Resumo copiado. É só colar onde quiser.'; }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(lastSummary).then(done, function () { fallback(); });
+          } else {
+            fallback();
+          }
+          function fallback() {
+            var ta = document.createElement('textarea');
+            ta.value = lastSummary;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); done(); }
+            catch (e) { copiedMsg.textContent = 'Não foi possível copiar automaticamente.'; }
+            document.body.removeChild(ta);
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
